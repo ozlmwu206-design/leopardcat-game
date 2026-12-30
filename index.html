@@ -282,7 +282,7 @@ body{padding:0 0 0}#top,#ring{grid-column:1}#ring{grid-row:2/6;align-self:start}
 <h3>自動開始</h3><p>用「−」「＋」設定次數，最多 99 次，長按可以快速調整。按「自動開始」後會沿用目前的押注連續開局，中獎會自動收分；最後一局的得分會留著讓你收分或猜大小。代幣不夠時會自動停止，也可以隨時按「停止」。</p>
 <h3>比大小</h3><p>開出 1 到 14，1 到 7 是小，8 到 14 是大。猜對加倍，還能繼續猜；猜錯得分歸零。</p>
 <h3>問號星星格</h3><ul><li>再轉一次：免費重跑。</li><li>夜市小火車：連續亮五格。</li><li>四角報喜：四個角落一起亮。</li><li>滿場亮燈：全部格子都算分！</li><li>老闆請吃雞排、請喝珍奶：代幣增加目前餘額的 5%。</li><li>警察來襲：繳罰金，扣掉目前代幣的 10%。</li><li>老闆跑路：代幣歸零重新來過，禮物會保留。</li></ul>
-<h3>禮物店</h3><p>只有中獎後「收分」贏來的代幣才能買飲料、零食和玩具，一開始送的只能用來押注。押注時會先花送的代幣。買到的禮物可以擺在畫面任何位置。按「擺設禮物」後，先點一件禮物，單指拖曳移動，兩指放在畫面任何地方都能縮放和旋轉。「放到後景」會移到機台後面；禮物重疊時，用「往上一層」「往下一層」調整，再點一次可以選到下面那件。電腦用滑鼠滾輪縮放，按住 Shift 再滾動是旋轉。</p><h3>天氣與季節</h3><p>石虎身後的風景會跟著現在的時間、季節和天氣變化。<label for="city">選擇城市：</label><select id="city"></select></p><p id="src"></p><p>天氣資料：<a href="https://open-meteo.com/">Open-Meteo.com</a></p><h3>進度保留</h3><p>代幣、禮物和擺設會自動存在這台裝置的瀏覽器，下次打開會接著玩。清除瀏覽資料或用無痕模式就不會保留。</p><h3>破關目標</h3><p>代幣或得分達到 99999 就破關。每種圖案最多押 99 枚，長按到 30 枚後會加速。</p><h3>電腦鍵盤</h3><p>1 到 8 押注，R 重新開始（代幣用完時），空白鍵開始，Enter 收分，左右方向鍵猜小或大，A 自動開始或停止。</p>
+<h3>禮物店</h3><p>只有中獎後「收分」贏來的代幣才能買飲料、零食和玩具，一開始送的只能用來押注。押注時會先花送的代幣。買到的禮物可以擺在畫面任何位置。按「擺設禮物」後，先點一件禮物，單指拖曳移動，兩指放在畫面任何地方都能縮放和旋轉。「放到後景」會移到機台後面；禮物重疊時，用「往上一層」「往下一層」調整，再點一次可以選到下面那件。電腦用滑鼠滾輪縮放，按住 Shift 再滾動是旋轉。</p><h3>天氣與季節</h3><p>石虎身後的風景會跟著現在的時間、季節和天氣變化。<label for="city">選擇城市：</label><select id="city"></select></p><p id="src"></p><p>天氣資料：<a href="https://open-meteo.com/">Open-Meteo.com</a></p><h3>進度保留</h3><p>代幣、禮物和擺設會自動存在這台裝置的瀏覽器，下次打開會接著玩。清除瀏覽資料或用無痕模式就不會保留。</p><h3>遊玩人數</h3><p>每台裝置第一次按「開始」時算 1 人，重複玩不會重複計算，也不會傳送你的遊戲進度。計數服務：<a href="https://abacus.jasoncameron.dev/">Abacus</a></p><h3>破關目標</h3><p>代幣或得分達到 99999 就破關。每種圖案最多押 99 枚，長按到 30 枚後會加速。</p><h3>電腦鍵盤</h3><p>1 到 8 押注，R 重新開始（代幣用完時），空白鍵開始，Enter 收分，左右方向鍵猜小或大，A 自動開始或停止。</p>
 <button id="shut">知道了</button><button id="wipe">代幣重來（保留禮物）</button></dialog>
 
 <script>
@@ -490,7 +490,7 @@ const score=list=>list.reduce((a,i)=>a+(CELLS[i][0]<0?0:bets[CELLS[i][0]]*CELLS[
 const start=async id=>{wake();if(phase==='busy')return;if(id!==job)halt();take();
  if(!sum()){sfx.no();say(cr?'先選一個圖案押注':'代幣用完了，按重新開始');return}
  if(!fresh){if(cr<sum()){sfx.no();say('代幣不夠重押，請重新選圖案押注');return}cr-=sum();const g=Math.min(gift,cr);staked=gift-g;gift=g}
- pend={c:sum(),g:staked};fresh=false;staked=0;rounds++;phase='busy';clearHits();say('跑燈中，祝您中獎');mood('watch');draw();
+ pend={c:sum(),g:staked};fresh=false;staked=0;rounds++;countMe();phase='busy';clearHits();say('跑燈中，祝您中獎');mood('watch');draw();
  let list,title='',ev='';
  for(;;){const t=pick();await run(t);
   if(CELLS[t][0]>=0){list=[t];break}
@@ -659,6 +659,12 @@ $('city').innerHTML=Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');$
 $('city').addEventListener('change',e=>{city=e.target.value;real=null;save();weather()});
 scene();weather();setInterval(scene,60000);setInterval(weather,1.8e6);
 addEventListener('visibilitychange',()=>{if(!document.hidden){scene();if(!real||Date.now()-real.at>1.8e6)weather()}});
+
+/* ---------- 遊玩人數：每台裝置第一次按開始才算 1 人，只傳「+1」，不傳任何個人資料；連不到就顯示原本的文字 ---------- */
+const HITS='https://abacus.jasoncameron.dev/',KEY='/leopardcat-game/players',LIVE=/\.github\.io$/.test(location.hostname);
+const people=async up=>{try{const r=await fetch(HITS+(up?'hit':'get')+KEY,{signal:AbortSignal.timeout?.(8000)});if(!r.ok)return false;const n=(await r.json()).value;if(!(n>0))return false;$('note').textContent=`純娛樂，不能兌換・已有 ${n.toLocaleString('en-US')} 人玩過`;return true}catch(e){return false}};
+let asked=false;const countMe=async()=>{if(!LIVE||asked)return;asked=true;try{if(localStorage.getItem('leopardcat-lights-counted'))return;if(await people(true))localStorage.setItem('leopardcat-lights-counted','1');else asked=false}catch(e){}};
+people(false);
 
 /* ---------- 加入主畫面 ---------- */
 const web=/^https?:$/.test(location.protocol)&&window.top===window,app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;let ask=null;
