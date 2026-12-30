@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>石虎跑燈樂</title>
-<meta name="claude:search" content="台灣夜市主題的復古跑燈小遊戲，類似麻仔台、水果盤。玩家免費投幣，押注八種夜市圖案，看燈號繞圈停下，中獎後可比大小加倍，並有煙火與音效。2027 羊年新春佈置，贏來的代幣可買 70 種飲料、零食、玩具，拖曳縮放擺在畫面上，石虎背景隨時間、四季與天氣變化，滿 99999 破關。純娛樂，沒有真錢。">
+<meta name="claude:search" content="台灣夜市主題的復古跑燈小遊戲，類似麻仔台、水果盤。玩家免費拿代幣，押注八種夜市圖案，看燈號繞圈停下，中獎後可比大小加倍，並有煙火與音效。2027 羊年新春佈置，贏來的代幣可買 70 種飲料、零食、玩具，拖曳縮放擺在畫面上，石虎背景隨時間、四季與天氣變化，滿 99999 破關。純娛樂，沒有真錢。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="復古跑燈小遊戲：免費投幣、押注、比大小，贏代幣換 70 種禮物佈置畫面。純娛樂。">
+<meta name="description" content="復古跑燈小遊戲：免費代幣、押注、比大小，贏代幣換 70 種禮物佈置畫面。純娛樂。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -74,9 +74,12 @@ h1{margin:0;padding:.12em .7em .16em;font-size:2.7em;line-height:1.2;font-weight
 .drop{animation:drop2 .75s linear infinite}@keyframes drop2{to{transform:translate(-62px,224px)}}
 .bf{animation:bf 6s ease-in-out infinite}.bf path{transform-origin:50% 50%;animation:flap .28s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleX(.35)}}@keyframes bf{25%{transform:translate(20px,-16px)}50%{transform:translate(36px,2px)}75%{transform:translate(12px,10px)}}
 #bolt{opacity:0;animation:bolt 8s linear infinite}@keyframes bolt{0%,93%,100%{opacity:0}94.5%{opacity:.38}97%{opacity:.08}}
+.yl,.cp{display:none}.yl{position:absolute;top:-.1em;width:4.5em;height:7.3em;z-index:3;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+.cp{position:absolute;top:2em;bottom:2.15em;width:1.5em;font:900 1.65em/1 "Kaiti TC","DFKai-SB","BiauKai","Noto Serif TC",serif;writing-mode:vertical-rl;align-items:center;justify-content:space-around;background:#d4231f;border:max(1.5px,.09em) solid #ffd766;border-radius:.15em;color:#ffe08a}
+@media(max-aspect-ratio:1/1),(max-height:540px){.yl{display:block}.cp{display:flex}.hang{display:none}}
 #wx{position:absolute;left:.4em;top:.35em;padding:.05em .6em;border-radius:.6em;background:#160a30b8;color:#fff;font-weight:700;font-size:max(1.15em,11px);line-height:1.6}
 /* 新年小羊 */
-@media(max-aspect-ratio:3/5){#bg #goat{width:clamp(56px,17vw,76px)!important;left:6px!important;bottom:5px!important}#goat~svg:not(.wide){display:none}#bar{left:auto!important;right:8px;transform:none!important;gap:6px!important}#bar button{padding:0 9px!important;font-size:14px}}
+@media(max-aspect-ratio:3/5),(max-aspect-ratio:3/4) and (max-width:500px){#bg #goat{width:clamp(56px,17vw,76px)!important;left:6px!important;bottom:5px!important}#goat~svg:not(.wide){display:none}#bar{left:auto!important;right:8px;transform:none!important;gap:6px!important}#bar button{padding:0 9px!important;font-size:14px}}
 #gb{transform-origin:50% 100%;animation:sway 3.1s ease-in-out infinite alternate-reverse}#gh{transform-origin:50% 90%;animation:nod 3.9s ease-in-out infinite alternate}.gear{transform-origin:100% 0;animation:ear 4.4s infinite}.gear.b{transform-origin:0 0}
 #gw{transform-origin:50% 100%}#gi{display:none}
 #goat[data-m=happy] #gw{animation:hop .45s ease-out infinite alternate}#goat[data-m=love] #gw{animation:hop2 .38s ease-out infinite alternate}#goat[data-m=star] #gw{animation:dance 1.1s ease-in-out infinite}
@@ -116,10 +119,10 @@ h1{margin:0;padding:.12em .7em .16em;font-size:2.7em;line-height:1.2;font-weight
 #bets span{font:800 1.25em/1 system-ui,sans-serif}
 #bets .seg{padding:.3em .35em;gap:.2em}#bets .seg svg{height:1.6em;width:.95em}
 #bets button:active,#cmd button:active{transform:translateY(.35em);box-shadow:none}
-#cmd{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr 1.6fr;gap:.5em}
+#cmd{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:.5em}
 #cmd button{min-height:max(4.6em,44px);border-radius:1em;font-weight:900;font-size:1em;background:#fff;box-shadow:0 .45em 0 #9fb3b1,0 .8em .5em #0006}
 #cmd button span{font-size:max(1.5em,13px)}
-#coin{background:var(--butter)!important;box-shadow:0 .45em 0 #a8781b!important}
+#refill{display:none!important;background:var(--butter)!important;box-shadow:0 .45em 0 #a8781b!important;grid-column:1/-1;animation:lit .7s ease-in-out infinite alternate}#cmd.broke #refill{display:flex!important}#cmd.broke>:not(#refill){display:none}
 #go{background:var(--red)!important;color:#fff;box-shadow:0 .45em 0 #86190f!important}#go span{font-size:max(2em,16px)!important}
 #cmd button.lit{background:#ffe54f;animation:lit .7s ease-in-out infinite alternate}
 @keyframes lit{to{background:#ffb62e}}
@@ -131,7 +134,7 @@ h1{margin:0;padding:.12em .7em .16em;font-size:2.7em;line-height:1.2;font-weight
 #auto .seg{padding:.45em .5em}#auto .seg svg{height:2.2em;width:1.3em}
 #tray{height:3.2em;flex:1;border-radius:.6em .6em 1.5em 1.5em;background:#062e2d;box-shadow:inset 0 .5em .6em #000;display:flex;align-items:end;justify-content:center;gap:.2em;padding-bottom:.4em;overflow:hidden}
 #tray svg{flex:none;width:2.2em;height:2.2em;margin-left:-.45em;animation:drop .5s ease-in}
-#coin{display:flex;align-items:center;justify-content:center;gap:.1em;flex-direction:column;padding:.2em;white-space:nowrap}#coin svg{width:2em;height:2em;flex:none}#coin span{line-height:1.2}
+#refill{align-items:center;justify-content:center;gap:.8em;white-space:nowrap}#refill svg{width:2.8em;height:2.8em;flex:none}
 @keyframes drop{0%{transform:translateY(-3.5em) rotate(-160deg)}60%{transform:none}78%{transform:translateY(-.6em) rotate(14deg)}}
 #note{text-align:center;color:var(--cream);font-size:max(1.1em,12px);margin:.5em 0 0;line-height:1.4}
 #big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;opacity:0;transition:opacity .25s}
@@ -174,15 +177,20 @@ dialog p,dialog ol,dialog ul{margin:4px 0;padding-inline-start:0}dialog ol,dialo
 dialog button{min-height:46px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;margin:16px 8px 0 0}
 #wipe{background:#7b5a45}
 @media(max-aspect-ratio:3/5){#cab{--ch:5.7em;font-size:min(calc(100vw/43),calc((100dvh - 66px)/77.5))}#low{gap:.5em}#auto1{padding:0 .7em!important}.c svg{width:3.5em;height:3.5em}#bets button>svg{width:3.5em;height:3.5em}}
+/* iPhone 等較寬短的手機：轉盤格子略扁，換取整台放大 */
+@media(min-aspect-ratio:56/100) and (max-aspect-ratio:3/5){#cab{--ch:5.1em;font-size:min(calc(100vw/43),calc((100dvh - 66px)/73.6))}}
 /* 手機橫放：左螢幕、右按鍵 */
 @media(orientation:landscape) and (max-height:540px){
 #cab{width:78em;font-size:min(calc((100vw - 170px)/78),calc((100dvh - 8px)/49))}
-#awn{height:4.6em}h1{font-size:2.2em}
+#awn{height:4.6em}.yl{width:3.5em;height:5.7em}h1{font-size:2.2em}
 #body{display:grid;grid-template-columns:38em 1fr;column-gap:1.4em;grid-template-rows:auto auto auto auto 1fr}
 body{padding:0 0 0}#top,#ring{grid-column:1}#ring{grid-row:2/6;align-self:start}#top{grid-row:1}
 #bets{grid-area:1/2/3/3;grid-template-columns:repeat(4,1fr);gap:.8em .5em;margin:0;align-self:start}
-#cmd{grid-area:3/2;grid-template-columns:repeat(3,1fr);gap:.8em .5em;margin-top:1.1em}#cmd button{min-height:max(4.6em,38px)}#tray{display:none}#low{grid-area:4/2;margin-top:.9em;justify-content:center}#auto button,#less,#more{min-height:38px!important}#note{grid-area:5/2;margin-top:.4em;font-size:max(1em,11px)}#bets button>svg{width:2.6em;height:2.6em}}
-@media(prefers-reduced-motion:reduce){.hang,.petal,:is(#end,#ev) *{animation:none!important}.petal{display:none}.c.hit,#cmd button.lit,#tray svg{animation:none}#mid *,#goat *{animation:none!important}#big div{transition:none}}
+#go{grid-column:span 2}#cmd.broke #refill{min-height:9.2em}#cmd{grid-area:3/2;grid-template-columns:repeat(3,1fr);gap:.8em .5em;margin-top:1.1em}#cmd button{min-height:max(4.6em,38px)}#tray{display:none}#low{grid-area:4/2;margin-top:.9em;justify-content:center}#auto button,#less,#more{min-height:38px!important}#note{grid-area:5/2;margin-top:.4em;font-size:max(1em,11px)}#bets button>svg{width:2.6em;height:2.6em}}
+@media(orientation:landscape) and (max-height:540px){.cp{font-size:1.45em;top:max(2.3em,23px);bottom:max(2.4em,23px)}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:720px){body{padding-right:26px}}
+@media(orientation:landscape) and (max-height:335px){#note{white-space:nowrap;font-size:10px}#cmd button,#auto button,#less,#more{min-height:34px!important}#cmd{margin-top:.8em;gap:.6em .5em}#low{margin-top:.7em}#bets{gap:.65em .5em}#cab{font-size:min(calc((100vw - 170px)/78),calc((100dvh - 8px)/50.5))}}
+@media(prefers-reduced-motion:reduce){.yl{animation:none}.hang,.petal,:is(#end,#ev) *{animation:none!important}.petal{display:none}.c.hit,#cmd button.lit,#tray svg{animation:none}#mid *,#goat *{animation:none!important}#big div{transition:none}}
 </style>
 </head>
 <body>
@@ -209,7 +217,7 @@ body{padding:0 0 0}#top,#ring{grid-column:1}#ring{grid-row:2/6;align-self:start}
 
 <div id="back"></div>
 <main id="cab">
-<div id="awn"><h1>石虎跑燈樂</h1></div>
+<div id="awn"><svg class="yl" style="left:.9em;animation-delay:-0s" viewBox="0 0 80 130" aria-hidden="true"><path d="M40 0V22M40 86V100" stroke="#ffd766" stroke-width="3"/><path d="M30 100h20l-3 28H33z" fill="#ffc53a"/><ellipse cx="40" cy="54" rx="37" ry="31" fill="#f0402c" stroke="#ffd766" stroke-width="4"/><path d="M24 25q-12 29 0 58M56 25q12 29 0 58" fill="none" stroke="#ffb14a" stroke-width="2"/><path d="M24 22h32M24 86h32" stroke="#ffd766" stroke-width="8" stroke-linecap="round"/><text x="40" y="70" text-anchor="middle" font-size="46" font-weight="900" fill="#fff3c4" font-family="Georgia,serif">2</text></svg><svg class="yl" style="left:5.7em;animation-delay:-1s" viewBox="0 0 80 130" aria-hidden="true"><path d="M40 0V22M40 86V100" stroke="#ffd766" stroke-width="3"/><path d="M30 100h20l-3 28H33z" fill="#ffc53a"/><ellipse cx="40" cy="54" rx="37" ry="31" fill="#f0402c" stroke="#ffd766" stroke-width="4"/><path d="M24 25q-12 29 0 58M56 25q12 29 0 58" fill="none" stroke="#ffb14a" stroke-width="2"/><path d="M24 22h32M24 86h32" stroke="#ffd766" stroke-width="8" stroke-linecap="round"/><text x="40" y="70" text-anchor="middle" font-size="46" font-weight="900" fill="#fff3c4" font-family="Georgia,serif">0</text></svg><svg class="yl" style="right:5.7em;animation-delay:-1.8s" viewBox="0 0 80 130" aria-hidden="true"><path d="M40 0V22M40 86V100" stroke="#ffd766" stroke-width="3"/><path d="M30 100h20l-3 28H33z" fill="#ffc53a"/><ellipse cx="40" cy="54" rx="37" ry="31" fill="#f0402c" stroke="#ffd766" stroke-width="4"/><path d="M24 25q-12 29 0 58M56 25q12 29 0 58" fill="none" stroke="#ffb14a" stroke-width="2"/><path d="M24 22h32M24 86h32" stroke="#ffd766" stroke-width="8" stroke-linecap="round"/><text x="40" y="70" text-anchor="middle" font-size="46" font-weight="900" fill="#fff3c4" font-family="Georgia,serif">2</text></svg><svg class="yl" style="right:.9em;animation-delay:-0.6s" viewBox="0 0 80 130" aria-hidden="true"><path d="M40 0V22M40 86V100" stroke="#ffd766" stroke-width="3"/><path d="M30 100h20l-3 28H33z" fill="#ffc53a"/><ellipse cx="40" cy="54" rx="37" ry="31" fill="#f0402c" stroke="#ffd766" stroke-width="4"/><path d="M24 25q-12 29 0 58M56 25q12 29 0 58" fill="none" stroke="#ffb14a" stroke-width="2"/><path d="M24 22h32M24 86h32" stroke="#ffd766" stroke-width="8" stroke-linecap="round"/><text x="40" y="70" text-anchor="middle" font-size="46" font-weight="900" fill="#fff3c4" font-family="Georgia,serif">7</text></svg><h1>石虎跑燈樂</h1></div>
 <div id="body">
 <div id="top">
 <div class="led"><b>得分</b><div class="seg" id="lwin"></div></div>
@@ -241,12 +249,12 @@ body{padding:0 0 0}#top,#ring{grid-column:1}#ring{grid-row:2/6;align-self:start}
 <path d="M145.500 106h9q0 5-4.500 6-4.500-1-4.500-6z" fill="#e8736a"/><path class="m0" d="M141 114q4.500 6 9 0 4.500 6 9 0" fill="none" stroke="#6b3f1e" stroke-width="2.800" stroke-linecap="round"/><path class="m1" d="M139 113h22q-1 15-11 15t-11-15z" fill="#a3303a" stroke="#6b3f1e" stroke-width="2"/><path class="m1" d="M144 124q6-6 12 0-6 5-12 0z" fill="#ff9aa2"/><path class="m2" d="M143 121q7-7 14 0" fill="none" stroke="#6b3f1e" stroke-width="2.800" stroke-linecap="round"/><circle class="m3" cx="150" cy="118" r="4" fill="#a3303a"/>
 </g></g></g><g id="hearts"><path class="ht" style="animation-delay:0s" transform-origin="92 92" d="M92 101c-13-8-9-17-4-17q3 0 4 4 1-4 4-4c5 0 9 9-4 17z" fill="#ff7ac2"/><path class="ht" style="animation-delay:0.4s" transform-origin="208 96" d="M208 105c-13-8-9-17-4-17q3 0 4 4 1-4 4-4c5 0 9 9-4 17z" fill="#ff7ac2"/><path class="ht" style="animation-delay:0.8s" transform-origin="102 62" d="M102 71c-13-8-9-17-4-17q3 0 4 4 1-4 4-4c5 0 9 9-4 17z" fill="#ff7ac2"/><path class="ht" style="animation-delay:1.1s" transform-origin="200 60" d="M200 69c-13-8-9-17-4-17q3 0 4 4 1-4 4-4c5 0 9 9-4 17z" fill="#ff7ac2"/></g>
 </svg>
-<div id="wx"></div><div class="seg" id="num"></div>
-<div id="msg" role="status" aria-live="polite">投幣開始玩吧！</div>
+<div class="cp" style="left:.3em" aria-hidden="true">燈火迎春添喜氣</div><div class="cp" style="right:.3em" aria-hidden="true">笑聲滿屋報平安</div><div id="wx"></div><div class="seg" id="num"></div>
+<div id="msg" role="status" aria-live="polite">選圖案押注，再按開始！</div>
 </div></div>
 <div id="bets"></div>
 <div id="cmd">
-<button id="coin"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ten"/></svg><span>投幣</span></button><button id="clr"><span>清除</span></button><button id="take"><span>收分</span></button><button id="lo"><span>小</span></button><button id="hi"><span>大</span></button><button id="go"><span>開始</span></button>
+<button id="refill"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ten"/></svg><span>代幣用完了，重新開始</span></button><button id="clr"><span>清除</span></button><button id="take"><span>收分</span></button><button id="lo"><span>小</span></button><button id="hi"><span>大</span></button><button id="go"><span>開始</span></button>
 </div>
 <div id="low"><div id="tray" aria-hidden="true"></div><div id="auto" role="group" aria-label="自動開始"><button id="less" aria-label="自動次數減少">−</button><div class="seg" id="times" role="img"></div><button id="more" aria-label="自動次數增加">＋</button><button id="auto1"><span>自動開始</span></button></div></div>
 <p id="note">純娛樂小遊戲，代幣免費，不能兌換任何東西</p>
@@ -269,12 +277,12 @@ body{padding:0 0 0}#top,#ring{grid-column:1}#ring{grid-row:2/6;align-self:start}
 <g fill="#7fd0f5"><path class="drip" d="M78 118q-9 14 0 16 9-2 0-16z"/><path class="drip" style="animation-delay:-.4s" d="M242 112q-9 14 0 16 9-2 0-16z"/></g>
 <g><path d="M226 196h70v36h-70z" fill="#8b949c" stroke="#33180c" stroke-width="3"/><path d="M226 196l10-26h70l-10 26z" fill="#dfe4e8" stroke="#33180c" stroke-width="3"/><text x="261" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="#33180c">空空</text><g class="moth"><path d="M262 160q-14-14-14 0 2 8 14 4 12 4 14-4 0-14-14 0z" fill="#e8d9b8" stroke="#6b3f1e" stroke-width="2"/></g></g></svg><p>「嗚嗚嗚……代幣全被你贏光了，老闆我要破產啦！」</p><p id="stat"></p><button id="stay">繼續玩</button><button id="again">重新挑戰</button></dialog>
 <dialog id="dlg"><h2>怎麼玩</h2>
-<ol><li>按「投幣」，每次免費得到 10 枚代幣。</li><li>按圖案押注，每按一下押 1 枚，長按可以連續押。</li><li>按「開始」，燈停在你押的圖案就中獎。得分是押注數乘上圖案的倍數，轉盤和押注鍵上的倍數相同。</li><li>中獎後可以「收分」，或猜「小」「大」把得分加倍。</li></ol>
+<ol><li>第一次玩送你 100 枚代幣。代幣用完時會出現「重新開始」按鈕，按下去再送 100 枚，禮物會保留。</li><li>按圖案押注，每按一下押 1 枚，長按可以連續押。</li><li>按「開始」，燈停在你押的圖案就中獎。得分是押注數乘上圖案的倍數，轉盤和押注鍵上的倍數相同。</li><li>中獎後可以「收分」，或猜「小」「大」把得分加倍。</li></ol>
 <p>下一局直接按「開始」，會沿用上一局的押注。</p>
 <h3>自動開始</h3><p>用「−」「＋」設定次數，最多 99 次，長按可以快速調整。按「自動開始」後會沿用目前的押注連續開局，中獎會自動收分；最後一局的得分會留著讓你收分或猜大小。代幣不夠時會自動停止，也可以隨時按「停止」。</p>
 <h3>比大小</h3><p>開出 1 到 14，1 到 7 是小，8 到 14 是大。猜對加倍，還能繼續猜；猜錯得分歸零。</p>
 <h3>問號星星格</h3><ul><li>再轉一次：免費重跑。</li><li>夜市小火車：連續亮五格。</li><li>四角報喜：四個角落一起亮。</li><li>滿場亮燈：全部格子都算分！</li><li>老闆請吃雞排、請喝珍奶：代幣增加目前餘額的 5%。</li><li>警察來襲：繳罰金，扣掉目前代幣的 10%。</li><li>老闆跑路：代幣歸零重新來過，禮物會保留。</li></ul>
-<h3>禮物店</h3><p>只有中獎後「收分」贏來的代幣才能買飲料、零食和玩具，投幣拿到的只能用來押注。押注時會先花投幣來的代幣。買到的禮物可以擺在畫面任何位置。按「擺設禮物」後，先點一件禮物，單指拖曳移動，兩指放在畫面任何地方都能縮放和旋轉。「放到後景」會移到機台後面；禮物重疊時，用「往上一層」「往下一層」調整，再點一次可以選到下面那件。電腦用滑鼠滾輪縮放，按住 Shift 再滾動是旋轉。</p><h3>天氣與季節</h3><p>石虎身後的風景會跟著現在的時間、季節和天氣變化。<label for="city">選擇城市：</label><select id="city"></select></p><p id="src"></p><p>天氣資料：<a href="https://open-meteo.com/">Open-Meteo.com</a></p><h3>進度保留</h3><p>代幣、禮物和擺設會自動存在這台裝置的瀏覽器，下次打開會接著玩。清除瀏覽資料或用無痕模式就不會保留。</p><h3>破關目標</h3><p>代幣或得分達到 99999 就破關。每種圖案最多押 99 枚，長按到 30 枚後會加速。</p><h3>電腦鍵盤</h3><p>1 到 8 押注，C 投幣，空白鍵開始，Enter 收分，左右方向鍵猜小或大，A 自動開始或停止。</p>
+<h3>禮物店</h3><p>只有中獎後「收分」贏來的代幣才能買飲料、零食和玩具，一開始送的只能用來押注。押注時會先花送的代幣。買到的禮物可以擺在畫面任何位置。按「擺設禮物」後，先點一件禮物，單指拖曳移動，兩指放在畫面任何地方都能縮放和旋轉。「放到後景」會移到機台後面；禮物重疊時，用「往上一層」「往下一層」調整，再點一次可以選到下面那件。電腦用滑鼠滾輪縮放，按住 Shift 再滾動是旋轉。</p><h3>天氣與季節</h3><p>石虎身後的風景會跟著現在的時間、季節和天氣變化。<label for="city">選擇城市：</label><select id="city"></select></p><p id="src"></p><p>天氣資料：<a href="https://open-meteo.com/">Open-Meteo.com</a></p><h3>進度保留</h3><p>代幣、禮物和擺設會自動存在這台裝置的瀏覽器，下次打開會接著玩。清除瀏覽資料或用無痕模式就不會保留。</p><h3>破關目標</h3><p>代幣或得分達到 99999 就破關。每種圖案最多押 99 枚，長按到 30 枚後會加速。</p><h3>電腦鍵盤</h3><p>1 到 8 押注，R 重新開始（代幣用完時），空白鍵開始，Enter 收分，左右方向鍵猜小或大，A 自動開始或停止。</p>
 <button id="shut">知道了</button><button id="wipe">代幣重來（保留禮物）</button></dialog>
 
 <script>
@@ -437,15 +445,15 @@ $('bets').innerHTML=SYM.map(([k,n,m],i)=>`<button data-i="${i}" aria-label="押$
 const keys=[...$('bets').children];
 
 /* ---------- 狀態 ---------- */
-const MAX=99999;
-let pend=null,city='台北',gift=0,staked=0,cleared=false,rounds=0,mine=[],times=10,left=0,cr=30,win=0,bets=Array(8).fill(0),fresh=true,phase='idle',at=0;
-try{const s=JSON.parse(localStorage.getItem('leopardcat-lights')||'{}');if(Number.isFinite(s.cr))cr=Math.min(MAX,Math.max(0,s.cr));gift=Math.min(cr,Number.isFinite(s.gift)?Math.max(0,s.gift):cr);cleared=!!s.cleared;rounds=s.rounds|0;if(Array.isArray(s.mine))mine=s.mine.filter(m=>m&&GIFTS.some(g=>g.name===m.n)&&[m.x,m.y,m.s,m.r].every(Number.isFinite));mute=!!s.mute;if(Number.isInteger(s.times))times=Math.min(99,Math.max(1,s.times));if(typeof s.city==='string')city=s.city;if(Array.isArray(s.bets)&&s.bets.length===8&&s.bets.every(b=>Number.isInteger(b)&&b>=0&&b<100)&&s.bets.some(b=>b)){bets=s.bets;fresh=false}}catch(e){}
+const MAX=99999,FREE=100; // 一開始送的代幣
+let pend=null,city='台北',gift=0,staked=0,cleared=false,rounds=0,mine=[],times=10,left=0,cr=FREE,win=0,bets=Array(8).fill(0),fresh=true,phase='idle',at=0;
+try{const s=JSON.parse(localStorage.getItem('leopardcat-lights')||'{}');if(Number.isFinite(s.cr))cr=Math.min(MAX,Math.max(0,s.cr));gift=Math.min(cr,Number.isFinite(s.gift)?Math.max(0,s.gift):Number.isFinite(s.cr)?cr:0);cleared=!!s.cleared;rounds=s.rounds|0;if(Array.isArray(s.mine))mine=s.mine.filter(m=>m&&GIFTS.some(g=>g.name===m.n)&&[m.x,m.y,m.s,m.r].every(Number.isFinite));mute=!!s.mute;if(Number.isInteger(s.times))times=Math.min(99,Math.max(1,s.times));if(typeof s.city==='string')city=s.city;if(Array.isArray(s.bets)&&s.bets.length===8&&s.bets.every(b=>Number.isInteger(b)&&b>=0&&b<100)&&s.bets.some(b=>b)){bets=s.bets;fresh=false}}catch(e){}
 const save=()=>{try{localStorage.setItem('leopardcat-lights',JSON.stringify({// 還沒開獎的押注（含跑燈中離開）都會退回
 cr:Math.min(MAX,cr+win+(pend?pend.c:fresh?sum():0)),gift:Math.min(MAX,gift+win+(pend?pend.g:fresh?staked:0)),bets,city,mute,cleared,rounds,mine,times}))}catch(e){}};
 const sum=()=>bets.reduce((a,b)=>a+b,0), say=t=>$('msg').textContent=t;
 const draw=()=>{led($('lwin'),win,5);led($('lcr'),cr,5);keys.forEach((k,i)=>led(k.lastChild,bets[i],2));
  const w=phase==='win',busy=phase==='busy';for(const i of['take','lo','hi']){$(i).disabled=!w;$(i).classList.toggle('lit',w)}
- $('go').disabled=$('clr').disabled=busy;led($('times'),left||times,2);$('times').setAttribute('aria-label',left?`自動開始還剩 ${left} 次`:`自動開始 ${times} 次`);$('less').disabled=left>0||times<2;$('more').disabled=left>0||times>98;$('auto1').classList.toggle('run',left>0);$('auto1').firstChild.textContent=left?'停止':'自動開始';$('snd').setAttribute('aria-pressed',!mute);$('wav').style.display=mute?'none':'';save();if(!cleared&&phase!=='busy'&&(cr>=MAX||win>=MAX))finish()};
+ $('cmd').classList.toggle('broke',broke());$('go').disabled=$('clr').disabled=busy;led($('times'),left||times,2);$('times').setAttribute('aria-label',left?`自動開始還剩 ${left} 次`:`自動開始 ${times} 次`);$('less').disabled=left>0||times<2;$('more').disabled=left>0||times>98;$('auto1').classList.toggle('run',left>0);$('auto1').firstChild.textContent=left?'停止':'自動開始';$('snd').setAttribute('aria-pressed',!mute);$('wav').style.display=mute?'none':'';save();if(!cleared&&phase!=='busy'&&(cr>=MAX||win>=MAX))finish()};
 let mt;const face=m=>{$('mid').dataset.m=$('goat').dataset.m=m},mood=(m,ms)=>{clearTimeout(mt);face(m);if(ms)mt=setTimeout(face,ms,'idle')};
 const clearHits=()=>cell.forEach(c=>c.classList.remove('hit','on','trail'));
 const drop=n=>{for(let i=0;i<n;i++){if($('tray').children.length>8)$('tray').firstChild.remove();$('tray').insertAdjacentHTML('beforeend','<svg viewBox="0 0 48 48"><use href="#ten"/></svg>')}};
@@ -456,16 +464,17 @@ const auto=async()=>{wake();if(left){halt();say(phase==='busy'?'這局跑完就�
  const id=++job;left=times;draw();
  while(phase==='busy'){await wait(80);if(id!==job)return}
  for(let done=0;;){const need=sum(),have=cr+(phase==='win'?win:0);
-  if(!need||!fresh&&have<need){halt();sfx.no();say(!need?'先選圖案押注，再按自動開始':done?`代幣不夠，自動跑了 ${done} 局後停止`:'代幣不夠押注，請先投幣');return}
+  if(!need||!fresh&&have<need){halt();sfx.no();say(!need?'先選圖案押注，再按自動開始':done?`代幣不夠，自動跑了 ${done} 局後停止`:'代幣不夠，請重新選圖案押注');return}
   await start(id);done++;if(id!==job)return;
   if(--left<1){left=0;job++;draw();if(phase!=='win')say(`自動開始 ${done} 局跑完了`);return}
   draw();await wait($('big').classList.contains('show')?3000:phase==='win'?1700:1000);if(id!==job)return}};
 const step=d=>{wake();if(left)return false;const n=Math.min(99,Math.max(1,times+d));if(n===times)return false;times=n;sfx.tick();draw();return true};
-const coin=()=>{wake();cr=Math.min(MAX,cr+10);sfx.coin();drop(1);if(phase==='idle'){say('選圖案押注，再按開始');mood('happy',900)}draw()};
+const broke=()=>phase==='idle'&&cr<1&&!(fresh&&sum());
+const refill=()=>{if(!broke())return;wake();reset();sfx.coin();drop(5);mood('happy',1600)};
 const take=()=>{if(phase!=='win')return;wake();cr=Math.min(MAX,cr+win);gift=Math.min(cr,gift+win);say(`收下 ${win} 分！可買禮物 ${gift} 枚`);{const n=Math.min(22,5+Math.round(Math.log2(win)*1.8));sfx.payout(n);spill(n);for(let i=0;i<n;i++)setTimeout(drop,i*100,1)}win=0;phase='idle';mood('happy',1600);$('num').classList.remove('show');clearHits();cell[at].classList.add('on');draw()};
 const bet=i=>{wake();if(phase==='busy')return false;halt();take();
  if(!fresh){bets.fill(0);fresh=true;staked=0}
- if(cr<1){sfx.no();say('代幣不夠了，按投幣補充');draw();return false}
+ if(cr<1){sfx.no();say(sum()?'代幣都押上了，按開始吧':'代幣用完了，按重新開始');draw();return false}
  if(bets[i]>98){sfx.no();say(`${SYM[i][1]}已經押滿 99 枚`);return false}
  cr--;bets[i]++;{const g=Math.min(gift,cr);staked+=gift-g;gift=g}sfx.bet(i);say(`${SYM[i][1]}押 ${bets[i]} 枚`);draw();return true};
 const clr=()=>{wake();if(phase==='busy')return;halt();take();if(fresh){cr=Math.min(MAX,cr+sum());gift=Math.min(cr,gift+staked)}staked=0;bets.fill(0);fresh=true;sfx.no();say('押注已清除');draw()};
@@ -479,8 +488,8 @@ const run=async target=>{const n=48+(target-at+24)%24;
  sfx.stop();await wait(140);trail(0);await wait(140)};
 const score=list=>list.reduce((a,i)=>a+(CELLS[i][0]<0?0:bets[CELLS[i][0]]*CELLS[i][1]),0);
 const start=async id=>{wake();if(phase==='busy')return;if(id!==job)halt();take();
- if(!sum()){sfx.no();say(cr?'先選一個圖案押注':'先按投幣拿代幣');return}
- if(!fresh){if(cr<sum()){sfx.no();say('代幣不夠重押，請投幣或重新押注');return}cr-=sum();const g=Math.min(gift,cr);staked=gift-g;gift=g}
+ if(!sum()){sfx.no();say(cr?'先選一個圖案押注':'代幣用完了，按重新開始');return}
+ if(!fresh){if(cr<sum()){sfx.no();say('代幣不夠重押，請重新選圖案押注');return}cr-=sum();const g=Math.min(gift,cr);staked=gift-g;gift=g}
  pend={c:sum(),g:staked};fresh=false;staked=0;rounds++;phase='busy';clearHits();say('跑燈中，祝您中獎');mood('watch');draw();
  let list,title='',ev='';
  for(;;){const t=pick();await run(t);
@@ -505,7 +514,7 @@ const EV={
  chicken:{t:'老闆請吃雞排！',s:'「今天心情好，這塊雞排請你吃！」',b:'謝謝老闆',p:"<svg viewBox=\"0 0 320 250\" role=\"img\" aria-label=\"石虎老闆開心地請吃大雞排\"><rect width=\"320\" height=\"250\" rx=\"16\" fill=\"#33205e\"/><path d=\"M30 0v24\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"30\" cy=\"36\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M95 0v16\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"95\" cy=\"28\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M225 0v16\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"225\" cy=\"28\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M290 0v24\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"290\" cy=\"36\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M0 210h320v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z\" fill=\"#6b3a1c\"/><g transform=\"translate(-58 12)\"><use href=\"#bossB\"/><path d=\"M196 178q34 14 60 2\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"18\" stroke-linecap=\"round\"/><use href=\"#bossJoy\"/></g><g class=\"bob\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"><path d=\"M226 42q-7-9 0-17t0-16M248 36q-7-9 0-17t0-14M270 42q-7-9 0-17t0-16\"/></g><path d=\"M206 66q14-22 40-14 26-10 40 14 22 16 10 44 6 34-18 48-28 12-52 2-28-6-26-38-12-32 6-56z\" fill=\"#dd8d2a\" stroke=\"#7a3f10\" stroke-width=\"4\"/><path d=\"M216 74q12-13 28-8M284 82q9 10 5 26\" fill=\"none\" stroke=\"#ffd98a\" stroke-width=\"6\" stroke-linecap=\"round\"/><g fill=\"#f7c566\"><circle cx=\"232\" cy=\"92\" r=\"5\"/><circle cx=\"256\" cy=\"80\" r=\"4\"/><circle cx=\"272\" cy=\"100\" r=\"5\"/><circle cx=\"248\" cy=\"106\" r=\"4\"/><circle cx=\"222\" cy=\"112\" r=\"4\"/></g><g fill=\"#a85b16\"><circle cx=\"244\" cy=\"90\" r=\"3\"/><circle cx=\"264\" cy=\"112\" r=\"3\"/><circle cx=\"278\" cy=\"88\" r=\"3\"/><circle cx=\"234\" cy=\"108\" r=\"3\"/></g><path d=\"M196 122l13 7 13-7 13 7 13-7 13 7 13-7 13 7 13-7-9 98h-86z\" fill=\"#fff6e2\" stroke=\"#7a3f10\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M203 190h90l-2 20h-86z\" fill=\"#d4231f\"/><text x=\"248\" y=\"176\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"900\" fill=\"#d4231f\">雞排</text></g><circle cx=\"204\" cy=\"190\" r=\"13\" fill=\"#fff6e2\" stroke=\"#c98f54\" stroke-width=\"3\"/></svg>"},
  tea:{t:'老闆請喝珍奶！',s:'「口渴了吧？這杯珍奶算我的！」',b:'謝謝老闆',p:"<svg viewBox=\"0 0 320 250\" role=\"img\" aria-label=\"石虎老闆開心地請喝珍珠奶茶\"><rect width=\"320\" height=\"250\" rx=\"16\" fill=\"#33205e\"/><path d=\"M30 0v24\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"30\" cy=\"36\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M95 0v16\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"95\" cy=\"28\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M225 0v16\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"225\" cy=\"28\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M290 0v24\" stroke=\"#d9b98a\" stroke-width=\"2\"/><ellipse cx=\"290\" cy=\"36\" rx=\"15\" ry=\"13\" fill=\"#f2542d\" stroke=\"#ffc928\" stroke-width=\"2.5\"/><path d=\"M0 210h320v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z\" fill=\"#6b3a1c\"/><g transform=\"translate(-58 12)\"><use href=\"#bossB\"/><path d=\"M196 178q34 14 60 2\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"18\" stroke-linecap=\"round\"/><use href=\"#bossJoy\"/></g><g class=\"bob\"><path d=\"M262 14l-14 60\" stroke=\"#e0457b\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 72h96l-13 146h-70z\" fill=\"#d9a06b\" stroke=\"#5a3218\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M208 84l10 116\" stroke=\"#f3cfa6\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M192 58h112v18H192z\" fill=\"#fff\" stroke=\"#5a3218\" stroke-width=\"4\" stroke-linejoin=\"round\"/><g fill=\"#33180c\"><circle cx=\"224\" cy=\"206\" r=\"7.500\"/><circle cx=\"241\" cy=\"208\" r=\"7.500\"/><circle cx=\"258\" cy=\"206\" r=\"7.500\"/><circle cx=\"273\" cy=\"203\" r=\"7.500\"/><circle cx=\"231\" cy=\"192\" r=\"7.500\"/><circle cx=\"249\" cy=\"194\" r=\"7.500\"/><circle cx=\"266\" cy=\"190\" r=\"7.500\"/><circle cx=\"240\" cy=\"180\" r=\"7.500\"/><circle cx=\"258\" cy=\"178\" r=\"7.500\"/></g><rect x=\"214\" y=\"104\" width=\"70\" height=\"46\" rx=\"10\" fill=\"#fff6e2\" stroke=\"#5a3218\" stroke-width=\"3\"/><text x=\"249\" y=\"138\" text-anchor=\"middle\" font-size=\"29\" font-weight=\"900\" fill=\"#8c4a22\">珍奶</text></g><circle cx=\"206\" cy=\"190\" r=\"13\" fill=\"#fff6e2\" stroke=\"#c98f54\" stroke-width=\"3\"/></svg>"},
  cop:{bad:1,t:'警察來襲！',s:'「擺攤沒登記，罰金請繳一下！」',b:'乖乖繳錢',p:"<svg viewBox=\"0 0 320 250\" role=\"img\" aria-label=\"黑熊警察開罰單，石虎老闆舉手冒冷汗\"><rect width=\"320\" height=\"250\" rx=\"16\" fill=\"#1d2550\"/><g class=\"lampA\"><path d=\"M0 0h160L40 210H0z\" fill=\"#ff4a3d\" opacity=\".28\"/></g><g class=\"lampB\"><path d=\"M320 0H160l120 210h40z\" fill=\"#3f8cff\" opacity=\".32\"/></g><path d=\"M0 210h320v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z\" fill=\"#6b3a1c\"/><rect x=\"110\" y=\"20\" width=\"100\" height=\"9\" rx=\"4\" fill=\"#8b949c\"/><path class=\"lampA\" d=\"M116 20q0-17 21-17t21 17z\" fill=\"#ff4a3d\"/><path class=\"lampB\" d=\"M162 20q0-17 21-17t21 17z\" fill=\"#3f8cff\"/><g transform=\"translate(168 104) scale(.62)\"><use href=\"#bossT\"/><use href=\"#bossB\"/><use href=\"#bossH\"/><g fill=\"#2b1a12\"><circle cx=\"126\" cy=\"96\" r=\"9\"/><circle cx=\"194\" cy=\"96\" r=\"9\"/></g><g fill=\"#fff\"><circle cx=\"129\" cy=\"92\" r=\"3.500\"/><circle cx=\"197\" cy=\"92\" r=\"3.500\"/></g><path d=\"M112 78q12-9 22-3M208 78q-12-9-22-3\" fill=\"none\" stroke=\"#6b3f1e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M144 140q8-9 16 0t16 0\" fill=\"none\" stroke=\"#6b3f1e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M216 66q-13 20 0 23 13-3 0-23zM100 74q-10 16 0 18 10-2 0-18z\" fill=\"#7fd0f5\"/><path d=\"M122 178Q96 170 92 146M198 178q26-8 30-32\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"92\" cy=\"142\" r=\"12\" fill=\"#fff6e2\"/><circle cx=\"228\" cy=\"142\" r=\"12\" fill=\"#fff6e2\"/></g><g transform=\"translate(-8 0)\"><path d=\"M54 236q-2-66 52-68 54 2 52 68z\" fill=\"#27488f\"/><path d=\"M88 172l18 24 18-24-18-6z\" fill=\"#fff\"/><path d=\"M106 186l-7 12 7 30 7-30z\" fill=\"#1a2c5c\"/><circle cx=\"130\" cy=\"202\" r=\"8\" fill=\"#ffd766\" stroke=\"#a8781b\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"82\" r=\"16\" fill=\"#2c2a33\"/><circle cx=\"152\" cy=\"82\" r=\"16\" fill=\"#2c2a33\"/><ellipse cx=\"106\" cy=\"122\" rx=\"56\" ry=\"50\" fill=\"#3a3742\"/><ellipse cx=\"106\" cy=\"142\" rx=\"28\" ry=\"20\" fill=\"#d8b48a\"/><path d=\"M98 130h16q0 8-8 9-8-1-8-9z\" fill=\"#1c1a20\"/><path d=\"M95 150q11-7 22 0\" fill=\"none\" stroke=\"#1c1a20\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"84\" cy=\"116\" r=\"8\" fill=\"#fff\"/><circle cx=\"128\" cy=\"116\" r=\"8\" fill=\"#fff\"/><circle cx=\"86\" cy=\"117\" r=\"4.500\" fill=\"#1c1a20\"/><circle cx=\"126\" cy=\"117\" r=\"4.500\" fill=\"#1c1a20\"/><path d=\"M72 101l20 6M140 101l-20 6\" stroke=\"#15131a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M48 88q2-42 58-42t58 42q-58-18-116 0z\" fill=\"#1f3a7a\" stroke=\"#142550\" stroke-width=\"3\"/><path d=\"M54 88q52-18 104 0-8 12-52 8-44 4-52-8z\" fill=\"#101d40\"/><path d=\"M106 54l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z\" fill=\"#ffd766\"/></g><g class=\"bob\"><path d=\"M146 200q8 4 18-2\" fill=\"none\" stroke=\"#27488f\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M152 134l56-8 9 66-56 8z\" fill=\"#fff\" stroke=\"#33180c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g transform=\"rotate(-8 184 160)\" text-anchor=\"middle\" font-weight=\"900\"><text x=\"184\" y=\"156\" font-size=\"23\" fill=\"#d4231f\">罰單</text><text x=\"184\" y=\"183\" font-size=\"19\" fill=\"#33180c\">10%</text></g><circle cx=\"164\" cy=\"198\" r=\"10\" fill=\"#3a3742\"/></g></svg>"},
- flee:{bad:1,t:'老闆跑路了！',s:'老闆扛著代幣連夜跑了……禮物都還在，投幣重新來過吧！',b:'重新來過',p:"<svg viewBox=\"0 0 320 250\" role=\"img\" aria-label=\"石虎老闆扛著一袋代幣逃跑，店門貼著老闆跑路中\"><rect width=\"320\" height=\"250\" rx=\"16\" fill=\"#241447\"/><circle cx=\"52\" cy=\"42\" r=\"20\" fill=\"#ffe9a8\"/><path d=\"M0 210h320v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z\" fill=\"#6b3a1c\"/><g><path d=\"M196 78h112v132H196z\" fill=\"#8c4a22\"/><path d=\"M204 104h96v106h-96z\" fill=\"#9aa5ad\"/><path d=\"M204 118h96M204 132h96M204 146h96M204 160h96M204 174h96M204 188h96\" stroke=\"#76828b\" stroke-width=\"3\"/><path d=\"M188 70h128l6 26H182z\" fill=\"#d93a2b\"/><path d=\"M212 70h22l-2 26h-24zM258 70h22l4 26h-24z\" fill=\"#fff3d6\"/><g transform=\"rotate(5 252 150)\"><rect x=\"216\" y=\"122\" width=\"72\" height=\"56\" fill=\"#fff\" stroke=\"#33180c\" stroke-width=\"3\"/><g text-anchor=\"middle\" font-weight=\"900\" font-size=\"20\" fill=\"#d4231f\"><text x=\"252\" y=\"146\">老闆</text><text x=\"252\" y=\"169\">跑路中</text></g></g></g>\n<g stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"><path d=\"M150 96h34M160 122h26M154 150h30\"/></g><g fill=\"#d8c3a2\"><g class=\"puff\"><circle cx=\"150\" cy=\"222\" r=\"13\"/><circle cx=\"166\" cy=\"214\" r=\"9\"/></g><g class=\"puff\" style=\"animation-delay:-.45s\"><circle cx=\"132\" cy=\"226\" r=\"9\"/></g></g>\n<g class=\"dash\"><g transform=\"rotate(-9 90 150) translate(-28 22) scale(.74)\"><path d=\"M138 214l-34 24M182 212l32 18\" stroke=\"#c98f54\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M186 150q58-36 74 20 8 50-40 52-44-2-34-72z\" fill=\"#e8d9b8\" stroke=\"#6b3f1e\" stroke-width=\"5\"/><path d=\"M196 156q14 8 24-6\" fill=\"none\" stroke=\"#6b3f1e\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"235\" y=\"207\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"900\" fill=\"#8c4a22\">幣</text><use href=\"#bossB\"/><use href=\"#bossH\"/><g fill=\"#fff\" stroke=\"#2b1a12\" stroke-width=\"4\"><circle cx=\"124\" cy=\"96\" r=\"15\"/><circle cx=\"192\" cy=\"96\" r=\"15\"/></g><g fill=\"#2b1a12\"><circle cx=\"117\" cy=\"97\" r=\"6\"/><circle cx=\"185\" cy=\"97\" r=\"6\"/></g><path d=\"M140 137q20-13 40 0-3 15-20 15t-20-15z\" fill=\"#a3303a\" stroke=\"#6b3f1e\" stroke-width=\"3\"/><path d=\"M228 52q-13 20 0 23 13-3 0-23zM246 84q-10 16 0 18 10-2 0-18z\" fill=\"#7fd0f5\"/><path d=\"M122 180q-30 4-42-18\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"17\" stroke-linecap=\"round\"/></g></g></svg>"}};
+ flee:{bad:1,t:'老闆跑路了！',s:'老闆扛著代幣連夜跑了……禮物都還在，按「重新開始」再拿 100 枚吧！',b:'只好認了',p:"<svg viewBox=\"0 0 320 250\" role=\"img\" aria-label=\"石虎老闆扛著一袋代幣逃跑，店門貼著老闆跑路中\"><rect width=\"320\" height=\"250\" rx=\"16\" fill=\"#241447\"/><circle cx=\"52\" cy=\"42\" r=\"20\" fill=\"#ffe9a8\"/><path d=\"M0 210h320v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z\" fill=\"#6b3a1c\"/><g><path d=\"M196 78h112v132H196z\" fill=\"#8c4a22\"/><path d=\"M204 104h96v106h-96z\" fill=\"#9aa5ad\"/><path d=\"M204 118h96M204 132h96M204 146h96M204 160h96M204 174h96M204 188h96\" stroke=\"#76828b\" stroke-width=\"3\"/><path d=\"M188 70h128l6 26H182z\" fill=\"#d93a2b\"/><path d=\"M212 70h22l-2 26h-24zM258 70h22l4 26h-24z\" fill=\"#fff3d6\"/><g transform=\"rotate(5 252 150)\"><rect x=\"216\" y=\"122\" width=\"72\" height=\"56\" fill=\"#fff\" stroke=\"#33180c\" stroke-width=\"3\"/><g text-anchor=\"middle\" font-weight=\"900\" font-size=\"20\" fill=\"#d4231f\"><text x=\"252\" y=\"146\">老闆</text><text x=\"252\" y=\"169\">跑路中</text></g></g></g>\n<g stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"><path d=\"M150 96h34M160 122h26M154 150h30\"/></g><g fill=\"#d8c3a2\"><g class=\"puff\"><circle cx=\"150\" cy=\"222\" r=\"13\"/><circle cx=\"166\" cy=\"214\" r=\"9\"/></g><g class=\"puff\" style=\"animation-delay:-.45s\"><circle cx=\"132\" cy=\"226\" r=\"9\"/></g></g>\n<g class=\"dash\"><g transform=\"rotate(-9 90 150) translate(-28 22) scale(.74)\"><path d=\"M138 214l-34 24M182 212l32 18\" stroke=\"#c98f54\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M186 150q58-36 74 20 8 50-40 52-44-2-34-72z\" fill=\"#e8d9b8\" stroke=\"#6b3f1e\" stroke-width=\"5\"/><path d=\"M196 156q14 8 24-6\" fill=\"none\" stroke=\"#6b3f1e\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"235\" y=\"207\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"900\" fill=\"#8c4a22\">幣</text><use href=\"#bossB\"/><use href=\"#bossH\"/><g fill=\"#fff\" stroke=\"#2b1a12\" stroke-width=\"4\"><circle cx=\"124\" cy=\"96\" r=\"15\"/><circle cx=\"192\" cy=\"96\" r=\"15\"/></g><g fill=\"#2b1a12\"><circle cx=\"117\" cy=\"97\" r=\"6\"/><circle cx=\"185\" cy=\"97\" r=\"6\"/></g><path d=\"M140 137q20-13 40 0-3 15-20 15t-20-15z\" fill=\"#a3303a\" stroke=\"#6b3f1e\" stroke-width=\"3\"/><path d=\"M228 52q-13 20 0 23 13-3 0-23zM246 84q-10 16 0 18 10-2 0-18z\" fill=\"#7fd0f5\"/><path d=\"M122 180q-30 4-42-18\" fill=\"none\" stroke=\"#d9a066\" stroke-width=\"17\" stroke-linecap=\"round\"/></g></g></svg>"}};
 const happen=async k=>{const e=EV[k],D=$('ev');let n;
  if(!e.bad){n=Math.min(MAX-cr,Math.max(1,Math.ceil(cr*.05)));cr+=n;gift=Math.min(cr,gift+n)}
  else if(k==='cop'){n=Math.ceil(cr*.1);cr-=n;gift=Math.min(gift,cr)}
@@ -514,7 +523,7 @@ const happen=async k=>{const e=EV[k],D=$('ev');let n;
  $('evT').textContent=e.t;$('evP').innerHTML=e.p;$('evS').textContent=e.s;$('evN').textContent=e.bad?`代幣 −${n}`:`代幣 +${n}`;$('evOk').textContent=e.b;D.classList.toggle('bad',!!e.bad);say(e.t);
  if(e.bad){mood('sad',4000);sfx[k==='cop'?'siren':'flee']()}else{mood('love',4000);sfx.treat();sfx.payout(8);burst(3)}
  D.showModal();const t=left?setTimeout(()=>D.close(),3500):0;await new Promise(ok=>D.addEventListener('close',ok,{once:true}));clearTimeout(t);
- say(e.bad?(k==='cop'?`繳了 ${n} 枚罰金`:'代幣歸零，投幣重新來過'):`收下老闆請的 ${n} 枚代幣`)};
+ say(e.bad?(k==='cop'?`繳了 ${n} 枚罰金`:'代幣歸零，按重新開始再來過'):`收下老闆請的 ${n} 枚代幣`)};
 const guess=async big=>{wake();if(phase!=='win')return;halt();phase='busy';clearHits();draw();const N=$('num');N.classList.add('show');mood('watch');say(big?'猜大（8 到 14）……':'猜小（1 到 7）……');
  for(let i=0;i<22;i++){led(N,1+Math.random()*14|0,2);sfx.roll();await wait(40+i*i*.5)}
  const v=1+Math.random()*14|0;led(N,v,2);await wait(200);
@@ -558,19 +567,19 @@ keys.forEach((k,i)=>{k.addEventListener('pointerdown',e=>{if(e.button)return;let
 for(const t of['pointerup','pointercancel','blur'])addEventListener(t,letgo);
 const on=(i,f)=>$(i).addEventListener('click',f);
 $('mid').addEventListener('click',()=>{if(phase==='idle'){wake();beep(1400,0,.05,.14,2000);mood('happy',1200)}});
-on('coin',coin);on('clr',clr);on('take',take);on('go',()=>start());on('auto1',auto);for(const [i,d] of [['less',-1],['more',1]]){$(i).addEventListener('pointerdown',e=>{if(e.button)return;letgo();const rep=t=>{if(step(d))hold=setTimeout(rep,t,70)};rep(420)});$(i).addEventListener('click',e=>{if(e.detail===0)step(d)});$(i).addEventListener('contextmenu',e=>e.preventDefault());$(i).addEventListener('pointerleave',letgo)}on('lo',()=>guess(false));on('hi',()=>guess(true));
+on('refill',refill);on('clr',clr);on('take',take);on('go',()=>start());on('auto1',auto);for(const [i,d] of [['less',-1],['more',1]]){$(i).addEventListener('pointerdown',e=>{if(e.button)return;letgo();const rep=t=>{if(step(d))hold=setTimeout(rep,t,70)};rep(420)});$(i).addEventListener('click',e=>{if(e.detail===0)step(d)});$(i).addEventListener('contextmenu',e=>e.preventDefault());$(i).addEventListener('pointerleave',letgo)}on('lo',()=>guess(false));on('hi',()=>guess(true));
 on('snd',()=>{mute=!mute;wake();if(out)out.gain.value=mute?0:.5;draw();sfx.tick()});
 on('help',()=>{$('dlg').showModal();$('dlg').scrollTop=0});on('shut',()=>$('dlg').close());
 on('wipe',()=>{if(phase==='busy')return;reset();$('dlg').close()});
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||document.body.classList.contains('edit')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=e.target.closest?.('button');
  if(k>='1'&&k<='8')bet(+k-1);else if(e.repeat)return;
- else if(k==='c'||k==='C')coin();else if(k==='ArrowLeft'){e.preventDefault();guess(false)}else if(k==='ArrowRight'){e.preventDefault();guess(true)}
+ else if(k==='r'||k==='R')refill();else if(k==='ArrowLeft'){e.preventDefault();guess(false)}else if(k==='ArrowRight'){e.preventDefault();guess(true)}
  else if(b)return;else if(k===' '){e.preventDefault();start()}else if(k==='Enter')take();else if(k==='a'||k==='A')auto()});
 // 滑鼠點完就移開焦點，空白鍵才會是「開始」
 addEventListener('click',e=>{if(e.detail)e.target.closest?.('#cab button')?.blur()});
 addEventListener('pagehide',save);addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 
-const reset=()=>{halt();cr=30;gift=staked=0;win=0;bets.fill(0);fresh=true;cleared=false;rounds=0;phase='idle';clearHits();mood('idle');$('num').classList.remove('show');$('tray').textContent='';say('重新開始，送你 30 枚代幣');draw()};
+const reset=()=>{halt();cr=FREE;gift=staked=0;win=0;bets.fill(0);fresh=true;cleared=false;rounds=0;phase='idle';clearHits();mood('idle');$('num').classList.remove('show');$('tray').textContent='';say(`重新開始，送你 ${FREE} 枚代幣`);draw()};
 /* ---------- 破關 ---------- */
 const finish=()=>{cleared=true;halt();save();mood('star');burst(20,true);sfx.win(3);
  setTimeout(()=>{document.body.classList.remove('edit');for(const d of document.querySelectorAll('dialog[open]'))d.close();$('stat').textContent=`你一共玩了 ${rounds} 局，收藏了 ${mine.length} 件禮物。`;$('end').showModal();sfx.sob()},2600)};
@@ -579,7 +588,7 @@ on('stay',()=>{$('end').close();say('老闆含淚請你繼續玩')});on('again',
 
 /* ---------- 禮物店 ---------- */
 const byName=new Map(GIFTS.map(g=>[g.name,g])),TABS=[['drink','飲料'],['snack','零食'],['toy','玩具'],['mine','我的禮物']];
-const HINT='只有中獎贏來的代幣才能買禮物，投幣的不算。';let tab='drink',bought=false;const fmt=n=>n.toLocaleString('en-US');
+const HINT='只有中獎贏來的代幣才能買禮物，一開始送的不算。';let tab='drink',bought=false;const fmt=n=>n.toLocaleString('en-US');
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}">${n}</button>`).join('');
 const shopDraw=()=>{$('purse').textContent='可用 '+fmt(gift);for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.k===tab);
  if(tab!=='mine'){$('goods').innerHTML=GIFTS.map((g,i)=>g.k===tab?`<div><img src="${g.src}" alt=""><span>${g.name}</span><button data-buy="${i}" aria-label="買${g.name}，${g.price}枚代幣"${gift<g.price?' disabled':''}>${fmt(g.price)} 枚</button></div>`:'').join('');return}
